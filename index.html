@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MHD SMOKING</title>
+<meta name="claude:search" content="MHD SMOKING: تطبيق لترك التدخين بثلاث لغات (العربية، الإنجليزية، الكوردية السورانية). شاشة ترحيب ثم اختيار نوع التدخين (نركيلة/فيب أو جكاره)، عداد أيام وتوفير بالدينار العراقي، أهداف وإنجازات، ورابط قناة تليكرام.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--tx:#10231d;--mut:#6a7c75;--ac:#12a56f;--ac2:#0b6e4a;--soft:#e3f5ec;--line:#e3ebe7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1511;--card:#13211b;--tx:#e8f4ee;--mut:#8fa59b;--ac:#2fd195;--ac2:#128a5c;--soft:#12392b;--line:#1f3329}}
+:root[data-theme="dark"]{--bg:#0b1511;--card:#13211b;--tx:#e8f4ee;--mut:#8fa59b;--ac:#2fd195;--ac2:#128a5c;--soft:#12392b;--line:#1f3329}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--tx);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.scr{max-width:520px;margin-inline:auto;padding:64px 16px 32px}
+.hide{display:none!important}
+/* language bar */
+#lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;background:rgba(20,40,32,.55);backdrop-filter:blur(8px);padding:4px;border-radius:30px}
+#lang button{border:0;background:transparent;color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:24px;cursor:pointer}
+#lang button.on{background:#fff;color:#0b6e4a}
+/* splash */
+#splash{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#13a874,#073d2a 70%);color:#fff;cursor:pointer;padding:20px}
+#splash .logo{font-size:clamp(46px,15vw,84px);font-weight:800;letter-spacing:5px;line-height:1.1;animation:pop .9s ease both;direction:ltr}
+#splash .sub{margin-top:14px;font-size:clamp(20px,6vw,28px);font-weight:700;background:rgba(255,255,255,.16);padding:6px 28px;border-radius:40px;animation:pop 1.2s ease both}
+#splash .tap{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));font-size:13px;opacity:.7}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+/* choose */
+.ch{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.ch h2{text-align:center;font-size:26px;margin:0 0 6px}
+.ch p{text-align:center;color:var(--mut);margin:0 0 22px}
+.opt{display:block;width:100%;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:26px 16px;margin-bottom:14px;text-align:center;font-family:inherit;color:var(--tx);cursor:pointer;transition:transform .15s,border-color .15s}
+.opt:active{transform:scale(.98);border-color:var(--ac)}
+.opt .e{font-size:54px;display:block;line-height:1.2}
+.opt b{font-size:22px;display:block;margin-top:6px}
+.opt span.s{color:var(--mut);font-size:13px}
+/* telegram */
+.tg{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;padding:13px;border-radius:16px;background:linear-gradient(90deg,#1d8fd1,#2aabee);color:#fff!important;text-decoration:none;font-weight:800;font-size:16px}
+/* dash */
+h1{font-size:20px;text-align:center;margin:6px 0 12px;font-weight:800}
+.datebar{white-space:pre-line;line-height:1.9;background:var(--soft);color:var(--ac2);border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:15px;margin-bottom:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .datebar,:root:not([data-theme="light"]) .info{color:var(--ac)}}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;font-weight:700}
+.hello .lk a{color:var(--ac);font-size:13px;cursor:pointer;margin-inline-start:12px}
+.hero{background:linear-gradient(145deg,var(--ac2),var(--ac));border-radius:26px;padding:24px 20px;color:#fff;text-align:center;box-shadow:0 12px 30px rgba(18,165,111,.25)}
+.hero .n{font-size:72px;font-weight:800;line-height:1}
+.hero .l{opacity:.92;font-size:15px}
+.hero .t{margin-top:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.hero .p{margin-top:6px;font-size:13px;opacity:.9}
+.sec{margin:18px 4px 8px;font-size:14px;font-weight:700;color:var(--mut)}
+.info{background:var(--soft);color:var(--ac2);border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:14px;line-height:1.8;margin-top:12px;white-space:pre-line}
+.money{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}
+.money .big{font-size:38px;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+.money .sub{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.c b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.c span{font-size:12px;color:var(--mut)}
+.wide{grid-column:1/-1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.box .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
+.bar{height:10px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:8px;transition:width .8s}
+.ms{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 16px}
+.ms div{padding:6px 0;font-size:15px;color:var(--mut)}
+.ms div.done{color:var(--tx)}
+.quote{margin-top:20px;text-align:center;color:var(--mut);font-size:13px;line-height:1.8}
+/* setup */
+.setup{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 18px;margin-top:10px}
+.setup h2{margin:0 0 4px;font-size:22px}
+.setup p{margin:0 0 6px;color:var(--mut);font-size:14px}
+.setup h4{margin:18px 0 0;font-size:15px}
+.setup label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.setup input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:16px;font-family:inherit;text-align:center}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.go{width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--ac2),var(--ac));color:#fff;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer}
+.back{display:inline-block;color:var(--ac);font-size:14px;font-weight:700;cursor:pointer;margin-bottom:4px}
+.err{color:#d33;font-size:13px;margin-top:8px;min-height:18px;text-align:center}
+html[lang="ckb"] body,html[lang="ckb"] button,html[lang="ckb"] input{font-family:"Noto Sans Arabic","Vazirmatn",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.9}
+html[lang="ckb"] .hero .n,html[lang="ckb"] .money .big{line-height:1.2}
+.cont{margin-top:46px;border:0;border-radius:40px;background:#fff;color:#0b6e4a;font-family:inherit;font-size:18px;font-weight:800;padding:14px 48px;cursor:pointer;animation:pop 1.5s ease both}
+.cont:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+
+<div id="lang">
+  <button data-l="ar">عربي</button>
+  <button data-l="en">English</button>
+  <button data-l="ku">کوردی</button>
+</div>
+
+<!-- 1) البداية -->
+<div id="splash">
+  <div class="logo">MHD SMOKING</div>
+  <div class="sub" data-i="splashSub"></div>
+  <button class="cont" id="cont" data-i="cont"></button>
+</div>
+
+<!-- 2) اختيار النوع -->
+<div id="choose" class="scr hide">
+  <div class="ch">
+    <h2 data-i="chTitle"></h2>
+    <p data-i="chP"></p>
+    <button class="opt" data-t="vape"><span class="e">💨</span><b data-i="optVape"></b><span class="s" data-i="optVapeS"></span></button>
+    <button class="opt" data-t="cig"><span class="e">🚬</span><b data-i="optCig"></b><span class="s" data-i="optCigS"></span></button>
+    <a class="tg" href="https://t.me/Mhd_1_9" target="_blank" rel="noopener">📣 <span data-i="tg"></span></a>
+  </div>
+</div>
+
+<!-- 3) الإعداد -->
+<div id="setup" class="scr hide">
+  <a class="back" id="back" data-i="back"></a>
+  <div class="setup">
+    <h2 id="stitle"></h2>
+    <p data-i="setupP"></p>
+    <label data-i="lName"></label><input id="iname" type="text" maxlength="30" data-ph="phName">
+    <h4 data-i="h4Date"></h4>
+    <div class="r3">
+      <div><label data-i="lDay"></label><input id="iday" type="number" inputmode="numeric"></div>
+      <div><label data-i="lMon"></label><input id="imon" type="number" inputmode="numeric"></div>
+      <div><label data-i="lYear"></label><input id="iyear" type="number" inputmode="numeric"></div>
+    </div>
+    <div class="r2">
+      <div><label data-i="lHour"></label><input id="ihour" type="number" inputmode="numeric"></div>
+      <div><label data-i="lMin"></label><input id="imin" type="number" inputmode="numeric"></div>
+    </div>
+    <div id="fcig">
+      <h4 data-i="h4Cig"></h4>
+      <div class="r2">
+        <div><label data-i="lPacks"></label><input id="ipacks" type="number" step="any" inputmode="decimal"></div>
+        <div><label data-i="lCprice"></label><input id="icprice" type="number" inputmode="numeric"></div>
+      </div>
+    </div>
+    <div id="fvape">
+      <h4 data-i="h4Vape"></h4>
+      <div class="r2">
+        <div><label data-i="lVprice"></label><input id="ivprice" type="number" inputmode="numeric"></div>
+        <div><label data-i="lDur"></label><input id="idur" type="number" inputmode="numeric"></div>
+      </div>
+    </div>
+    <div class="err" id="err"></div>
+    <button class="go" id="go" data-i="go"></button>
+  </div>
+</div>
+
+<!-- 4) الصفحة -->
+<div id="dash" class="scr hide">
+  <h1 id="dtitle"></h1>
+  <div class="datebar" id="datebar"></div>
+  <div class="hello"><span id="hello"></span><span class="lk"><a id="edit" data-i="edit"></a><a id="chg" data-i="chg"></a></span></div>
+  <div class="hero">
+    <div class="n" id="days">0</div><div class="l" data-i="daysL"></div>
+    <div class="p" id="qdate" style="font-weight:700;font-size:14px"></div>
+    <div class="t" id="hms"></div><div class="p" id="pct"></div>
+  </div>
+  <div class="info" id="info"></div>
+  <div class="sec" data-i="secSave"></div>
+  <div class="money"><div class="big" id="saved">0</div><div class="sub" data-i="moneySub"></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="sec" data-i="secGoal"></div>
+  <div class="box"><div class="row"><span id="glabel"></span><span id="gleft"></span></div><div class="bar"><i id="gbar"></i></div></div>
+  <div class="sec" data-i="secAch"></div>
+  <div class="ms" id="ms"></div>
+  <div class="quote" data-i="quote"></div>
+  <a class="tg" href="https://t.me/Mhd_1_9" target="_blank" rel="noopener">📣 <span data-i="tg"></span></a>
+</div>
+
+<script>
+const L={
+ar:{splashSub:'التدخين',cont:'متابعة ←',tap:'اضغط للمتابعة',chTitle:'شنو تدخن؟ 🚭',chP:'اختار النوع وراح ننقلك لصفحته',
+optVape:'نركيلة / فيب',optVapeS:'عداد الأيام وتوفير الفيب',optCig:'جكاره',optCigS:'عداد الأيام وتوفير الباكيتات',
+tg:'قناتي على تليكرام',back:'→ رجوع',setupP:'عبّي معلوماتك مرة وحدة وتنحفظ.',lName:'اسمك',phName:'مثلاً: محمد',
+h4Date:'📅 آخر تدخين',lDay:'اليوم',lMon:'الشهر',lYear:'السنة',lHour:'الساعة (24)',lMin:'الدقيقة',
+h4Cig:'🚬 الجكاره',lPacks:'باكيت باليوم',lCprice:'سعر الباكيت (دينار)',h4Vape:'💨 النركيلة / الفيب',lVprice:'سعر الفيب (دينار)',lDur:'يكفيك كم يوم؟',
+go:'ابدأ العد 💪',stCig:'🚬 إعدادات الجكاره',stVape:'💨 إعدادات النركيلة / الفيب',
+eName:'اكتب اسمك',eDate:'اكتب التاريخ بشكل صحيح',eTime:'الوقت غير صحيح',eFuture:'التاريخ لازم يكون اليوم أو قبل',eCig:'اكتب عدد الباكيتات وسعر الباكيت',eVape:'اكتب سعر الفيب وكم يوم يكفيك',
+dtCig:'🚬 صفحة الجكاره',dtVape:'💨 صفحة النركيلة / الفيب',hello:'أهلاً {n} 👋',edit:'⚙️ تعديل',chg:'🔄 تغيير النوع',
+today:'📅 اليوم: ',since:'🚫 تاركها من: ',daysL:'يوم بدون تدخين',qline:'🗓️ تاركها من: {d} الساعة {h}',
+hms:'{h} ساعة و {m} دقيقة و {s} ثانية',pct:'{p}% من الهدف الجاي',
+infoCig:'تدخن {n} باكيت باليوم × {p} د.ع\n= {x} د.ع باليوم',infoVape:'الفيب بـ {p} د.ع ويكفيك {d} يوم\n= {x} د.ع باليوم',
+secSave:'💰 التوفير',moneySub:'دينار عراقي موفّرها لحد الآن',gPacks:'باكيتات ما اشتريتها',gVapes:'فيب ما اشتريته',gDay:'توفير باليوم (د.ع)',gMon:'توقع شهر (د.ع)',gYear:'توقع سنة (د.ع)',gCigs:'جكارة ما دخنتها 🚭',
+secGoal:'🎯 الهدف الجاي',reach:'الوصول لـ {x}',left:'باقي {n} يوم',secAch:'🏆 الإنجازات',
+quote:'كل يوم تكمله هو قرار صح لصحتك وجيبك.<br>كمّل، أنت قدها 💪',
+m1:'يوم',m3:'3 أيام',m7:'أسبوع',m14:'أسبوعين',m30:'شهر',m60:'شهرين',m90:'3 أشهر',m180:'6 أشهر',m365:'سنة',
+days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']},
+en:{splashSub:'Smoking',cont:'Continue →',tap:'Tap to continue',chTitle:'What do you smoke? 🚭',chP:"Pick one and we'll take you to its page",
+optVape:'Hookah / Vape',optVapeS:'Day counter & vape savings',optCig:'Cigarettes',optCigS:'Day counter & pack savings',
+tg:'My Telegram channel',back:'← Back',setupP:"Fill this in once and it's saved.",lName:'Your name',phName:'e.g. Mohammed',
+h4Date:'📅 Last time you smoked',lDay:'Day',lMon:'Month',lYear:'Year',lHour:'Hour (24h)',lMin:'Minute',
+h4Cig:'🚬 Cigarettes',lPacks:'Packs per day',lCprice:'Pack price (IQD)',h4Vape:'💨 Hookah / Vape',lVprice:'Vape price (IQD)',lDur:'Lasts how many days?',
+go:'Start counting 💪',stCig:'🚬 Cigarette settings',stVape:'💨 Hookah / Vape settings',
+eName:'Enter your name',eDate:'Enter a valid date',eTime:'Invalid time',eFuture:'Date must be today or earlier',eCig:'Enter packs per day and pack price',eVape:'Enter vape price and how many days it lasts',
+dtCig:'🚬 Cigarettes page',dtVape:'💨 Hookah / Vape page',hello:'Hello {n} 👋',edit:'⚙️ Edit',chg:'🔄 Change type',
+today:'📅 Today: ',since:'🚫 Quit since: ',daysL:'days smoke-free',qline:'🗓️ Quit on: {d} at {h}',
+hms:'{h}h {m}m {s}s',pct:'{p}% of next goal',
+infoCig:'You smoke {n} packs/day × {p} IQD\n= {x} IQD per day',infoVape:'Vape costs {p} IQD and lasts {d} days\n= {x} IQD per day',
+secSave:'💰 Savings',moneySub:'Iraqi dinars saved so far',gPacks:'Packs not bought',gVapes:'Vapes not bought',gDay:'Saved per day (IQD)',gMon:'Monthly estimate (IQD)',gYear:'Yearly estimate (IQD)',gCigs:'Cigarettes not smoked 🚭',
+secGoal:'🎯 Next goal',reach:'Reach {x}',left:'{n} days left',secAch:'🏆 Achievements',
+quote:"Every day you complete is a good decision for your health and wallet.<br>Keep going, you've got this 💪",
+m1:'1 day',m3:'3 days',m7:'1 week',m14:'2 weeks',m30:'1 month',m60:'2 months',m90:'3 months',m180:'6 months',m365:'1 year',
+days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},
+ku:{splashSub:'جگەرەکێشان',cont:'بەردەوامبە ←',tap:'بۆ بەردەوامبوون دەستی لێ بدە',chTitle:'چی دەکێشیت؟ 🚭',chP:'جۆرەکە هەڵبژێرە و دەتبەین بۆ پەڕەکەی',
+optVape:'نەرگیلە / ڤەیپ',optVapeS:'ژمێرەری ڕۆژ و پاشەکەوتی ڤەیپ',optCig:'جگەرە',optCigS:'ژمێرەری ڕۆژ و پاشەکەوتی پاکەت',
+tg:'کەناڵی تێلێگرامم',back:'→ گەڕانەوە',setupP:'تەنها یەکجار زانیارییەکانت پڕبکەرەوە و پاشەکەوت دەکرێت.',lName:'ناوت',phName:'بۆ نموونە: محەمەد',
+h4Date:'📅 دوایین جار کێشاوتە',lDay:'ڕۆژ',lMon:'مانگ',lYear:'ساڵ',lHour:'کاتژمێر (24)',lMin:'خولەک',
+h4Cig:'🚬 جگەرە',lPacks:'پاکەت لە ڕۆژێکدا',lCprice:'نرخی پاکەت (دینار)',h4Vape:'💨 نەرگیلە / ڤەیپ',lVprice:'نرخی ڤەیپ (دینار)',lDur:'چەند ڕۆژ دەبات؟',
+go:'دەستپێبکە 💪',stCig:'🚬 ڕێکخستنی جگەرە',stVape:'💨 ڕێکخستنی نەرگیلە / ڤەیپ',
+eName:'ناوەکەت بنووسە',eDate:'ڕێکەوتێکی دروست بنووسە',eTime:'کات دروست نییە',eFuture:'ڕێکەوتەکە دەبێت ئەمڕۆ یان پێشتر بێت',eCig:'ژمارەی پاکەت و نرخی پاکەت بنووسە',eVape:'نرخی ڤەیپ و چەند ڕۆژ دەبات بنووسە',
+dtCig:'🚬 پەڕەی جگەرە',dtVape:'💨 پەڕەی نەرگیلە / ڤەیپ',hello:'سڵاو {n} 👋',edit:'⚙️ دەستکاری',chg:'🔄 گۆڕینی جۆر',
+today:'📅 ئەمڕۆ: ',since:'🚫 وازم هێناوە لە: ',daysL:'ڕۆژ بەبێ جگەرەکێشان',qline:'🗓️ وازم هێناوە لە: {d} کاتژمێر {h}',
+hms:'{h} کاتژمێر و {m} خولەک و {s} چرکە',pct:'{p}% لە ئامانجی داهاتوو',
+infoCig:'ڕۆژانە {n} پاکەت دەکێشیت × {p} دینار\n= {x} دینار لە ڕۆژێکدا',infoVape:'ڤەیپ بە {p} دینارە و {d} ڕۆژ دەبات\n= {x} دینار لە ڕۆژێکدا',
+secSave:'💰 پاشەکەوت',moneySub:'دیناری عێراقی پاشەکەوتکراو تا ئێستا',gPacks:'پاکەتی نەکڕدراو',gVapes:'ڤەیپی نەکڕدراو',gDay:'پاشەکەوت لە ڕۆژێکدا (دینار)',gMon:'پێشبینی مانگ (دینار)',gYear:'پێشبینی ساڵ (دینار)',gCigs:'جگەرەی نەکێشراو 🚭',
+secGoal:'🎯 ئامانجی داهاتوو',reach:'گەیشتن بە {x}',left:'{n} ڕۆژ ماوە',secAch:'🏆 دەستکەوتەکان',
+quote:'هەموو ڕۆژێک کە تەواوی دەکەیت بڕیارێکی دروستە بۆ تەندروستی و گیرفانت.<br>بەردەوام بە، دەتوانیت 💪',
+m1:'ڕۆژێک',m3:'3 ڕۆژ',m7:'هەفتەیەک',m14:'دوو هەفتە',m30:'مانگێک',m60:'دوو مانگ',m90:'3 مانگ',m180:'6 مانگ',m365:'ساڵێک',
+days:['یەکشەممە','دووشەممە','سێشەممە','چوارشەممە','پێنجشەممە','هەینی','شەممە']}
+};
+const $=id=>document.getElementById(id);
+const f=n=>Math.floor(n).toLocaleString('en-US');
+const MILES=[[1,'🌱'],[3,'🔥'],[7,'⭐'],[14,'🥈'],[30,'🏅'],[60,'🚀'],[90,'🥇'],[180,'💎'],[365,'👑']];
+let lang='ar',cfg=null,type=null,timer=null,cur='splash';
+try{lang=localStorage.getItem('qt_lang')||'ar'}catch(e){}
+if(!L[lang])lang='ar';
+function t(k,v){let s=L[lang][k];if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]);return s}
+function fd(d){return L[lang].days[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+function load(){try{const v=localStorage.getItem('qt3');return v?JSON.parse(v):null}catch(e){return null}}
+function save(c){try{localStorage.setItem('qt3',JSON.stringify(c))}catch(e){}}
+function show(id){cur=id;['splash','choose','setup','dash'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+const perDay=()=>cfg.type==='cig'?cfg.packs*cfg.cprice:cfg.vprice/cfg.dur;
+
+/* اللغة */
+function applyLang(){
+  const h=document.documentElement;
+  h.lang=lang==='ku'?'ckb':lang;h.dir=lang==='en'?'ltr':'rtl';
+  document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=t(el.dataset.i)});
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=t(el.dataset.ph)});
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  if(cur==='setup')setTitle();
+  if(cur==='dash'&&cfg){renderDash();tick()}
+}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{
+  lang=b.dataset.l;try{localStorage.setItem('qt_lang',lang)}catch(e){}
+  applyLang();
+}));
+
+/* البداية */
+let moved=false;
+function afterSplash(){if(moved)return;moved=true;cfg=load();if(cfg){showDash()}else{show('choose')}}
+$('cont').addEventListener('click',afterSplash);
+
+/* الاختيار */
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;showSetup()}));
+
+/* الإعداد */
+function setTitle(){$('stitle').textContent=t(type==='cig'?'stCig':'stVape')}
+function showSetup(){
+  clearInterval(timer);
+  const same=cfg&&cfg.type===type,d=same?new Date(cfg.start):new Date();
+  $('fcig').classList.toggle('hide',type!=='cig');$('fvape').classList.toggle('hide',type!=='vape');
+  $('iname').value=cfg?cfg.name:'';
+  $('iday').value=d.getDate();$('imon').value=d.getMonth()+1;$('iyear').value=d.getFullYear();
+  $('ihour').value=d.getHours();$('imin').value=d.getMinutes();
+  $('ipacks').value=same&&cfg.packs?cfg.packs:1;$('icprice').value=same&&cfg.cprice?cfg.cprice:2000;
+  $('ivprice').value=same&&cfg.vprice?cfg.vprice:10000;$('idur').value=same&&cfg.dur?cfg.dur:13;
+  $('err').textContent='';
+  show('setup');setTitle();
+}
+$('back').addEventListener('click',()=>{cfg?showDash():show('choose')});
+$('go').addEventListener('click',()=>{
+  const g=id=>parseFloat($(id).value),e=k=>{$('err').textContent=k?t(k):''};
+  const name=$('iname').value.trim(),d=g('iday'),m=g('imon'),y=g('iyear'),h=g('ihour')||0,mi=g('imin')||0;
+  if(!name)return e('eName');
+  const dt=new Date(y,m-1,d,h,mi);
+  if(!(y>=2000)||!(m>=1&&m<=12)||!(d>=1)||dt.getDate()!==d)return e('eDate');
+  if(h<0||h>23||mi<0||mi>59)return e('eTime');
+  if(dt.getTime()>Date.now())return e('eFuture');
+  const c={name,type,start:dt.getTime()};
+  if(type==='cig'){c.packs=g('ipacks');c.cprice=g('icprice');if(!(c.packs>0)||!(c.cprice>0))return e('eCig')}
+  else{c.vprice=g('ivprice');c.dur=g('idur');if(!(c.vprice>0)||!(c.dur>0))return e('eVape')}
+  e('');cfg=c;save(cfg);showDash();
+});
+
+/* الصفحة */
+function renderDash(){
+  const cig=cfg.type==='cig',pd=perDay();
+  $('dtitle').textContent=t(cig?'dtCig':'dtVape');
+  $('hello').textContent=t('hello',{n:cfg.name});
+  const q=new Date(cfg.start),p2=x=>String(x).padStart(2,'0');
+  $('qdate').textContent=t('qline',{d:fd(q),h:p2(q.getHours())+':'+p2(q.getMinutes())});
+  $('info').textContent=cig?t('infoCig',{n:cfg.packs,p:f(cfg.cprice),x:f(pd)}):t('infoVape',{p:f(cfg.vprice),d:cfg.dur,x:f(pd)});
+  $('grid').innerHTML=
+    '<div class="c"><b id="x1">0</b><span>'+t(cig?'gPacks':'gVapes')+'</span></div>'+
+    '<div class="c"><b>'+f(pd)+'</b><span>'+t('gDay')+'</span></div>'+
+    '<div class="c"><b>'+f(pd*30)+'</b><span>'+t('gMon')+'</span></div>'+
+    '<div class="c"><b>'+f(pd*365)+'</b><span>'+t('gYear')+'</span></div>'+
+    (cig?'<div class="c wide"><b id="x2">0</b><span>'+t('gCigs')+'</span></div>':'');
+  $('ms').innerHTML=MILES.map(()=>'<div></div>').join('');
+}
+function showDash(){type=cfg.type;renderDash();show('dash');tick();clearInterval(timer);timer=setInterval(tick,1000)}
+function tick(){
+  const n=new Date(),pd=perDay(),q=new Date(cfg.start);
+  $('datebar').textContent=t('today')+fd(n)+'\n'+t('since')+fd(q);
+  const diff=Math.max(0,Date.now()-cfg.start),days=diff/864e5;
+  $('days').textContent=Math.floor(days);
+  $('hms').textContent=t('hms',{h:Math.floor(diff/36e5)%24,m:Math.floor(diff/6e4)%60,s:Math.floor(diff/1e3)%60});
+  $('saved').textContent=f(days*pd);
+  if(cfg.type==='cig'){$('x1').textContent=(days*cfg.packs).toFixed(1);$('x2').textContent=f(days*cfg.packs*20)}
+  else{$('x1').textContent=(days/cfg.dur).toFixed(1)}
+  const nx=MILES.find(m=>m[0]>days)||MILES[MILES.length-1];
+  const pv=[...MILES].reverse().find(m=>m[0]<=days);
+  const p0=pv?pv[0]:0,pct=Math.min(1,(days-p0)/(nx[0]-p0));
+  $('gbar').style.width=(pct*100)+'%';
+  $('glabel').textContent=t('reach',{x:t('m'+nx[0])});
+  $('gleft').textContent=t('left',{n:Math.max(0,Math.ceil(nx[0]-days))});
+  $('pct').textContent=t('pct',{p:Math.round(pct*100)});
+  document.querySelectorAll('#ms div').forEach((el,i)=>{const done=days>=MILES[i][0];el.className=done?'done':'';el.textContent=(done?'✅  ':'🔒  ')+MILES[i][1]+'  '+t('m'+MILES[i][0])});
+}
+$('edit').addEventListener('click',()=>{type=cfg.type;showSetup()});
+$('chg').addEventListener('click',()=>{clearInterval(timer);show('choose')});
+
+applyLang();
+</script>
+</body>
+</html>
